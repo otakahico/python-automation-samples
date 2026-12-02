@@ -8,6 +8,9 @@ Python で作った業務自動化ツールの見本です。
 | No. | ツール | できること | 主な技術 |
 |---|---|---|---|
 | 01 | [商品情報収集ツール](01_web-scraper/) | ウェブサイトの商品一覧を自動で巡回し、商品名・価格・在庫などを Excel / CSV にまとめる | requests, BeautifulSoup, openpyxl |
+| 02 | [売上ファイル統合・月次レポート作成ツール](02_excel-report/) | 店舗ごとに形式がバラバラな売上ファイルを1つにまとめ、集計・グラフ付きの月次レポートを作る | pandas, openpyxl |
+
+[![月次レポートのサマリー](02_excel-report/images/summary.png)](02_excel-report/)
 
 各フォルダに、使い方の説明（README）と実際の出力サンプルがあります。
 
