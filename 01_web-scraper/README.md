@@ -26,6 +26,14 @@
 
 `sample_output/` に、先頭5ページ（100件）を詳細付きで取得した結果があります。
 
+**商品一覧シート**
+
+![商品一覧シート](images/products.png)
+
+**集計シート**
+
+<img src="images/summary.png" alt="集計シート" width="420">
+
 | 商品名 | 価格（£） | 評価（星） | 在庫あり | カテゴリ | 在庫数 | UPC |
 |---|---|---|---|---|---|---|
 | A Light in the Attic | 51.77 | 3 | ○ | Poetry | 22 | a897fe39b1053632 |

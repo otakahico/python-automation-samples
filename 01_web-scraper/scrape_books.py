@@ -319,8 +319,19 @@ def write_xlsx(products: list[Product], path: Path, columns: list[str], source_u
             cell = ss.cell(row=header_row, column=col)
             cell.fill = HEADER_FILL
             cell.font = HEADER_FONT
+    # 数字の表示をそろえる（価格は小数2桁、件数は桁区切り）
+    for row in ss.iter_rows(min_row=2):
+        label = row[0].value
+        if label in ("平均価格（£）", "最高価格（£）", "最低価格（£）"):
+            row[1].number_format = "#,##0.00"
+        elif isinstance(row[1].value, (int, float)):
+            row[1].number_format = "#,##0"
+        if isinstance(row[1].value, str):
+            row[1].alignment = Alignment(horizontal="left")  # 取得元・取得日時は左寄せで右へはみ出させる
+        if len(row) > 2 and isinstance(row[2].value, (int, float)):
+            row[2].number_format = "#,##0.00"
     ss.column_dimensions["A"].width = 22
-    ss.column_dimensions["B"].width = 45
+    ss.column_dimensions["B"].width = 12
     ss.column_dimensions["C"].width = 16
 
     wb.save(path)
