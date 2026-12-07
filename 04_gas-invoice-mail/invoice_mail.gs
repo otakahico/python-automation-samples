@@ -144,8 +144,15 @@ function run_() {
   const saved = [];
   let skipped = 0;
 
-  threads.forEach(thread => {
-    thread.getMessages().forEach(msg => {
+  // 古いメールから順に処理する（Gmail の検索結果は新しい順なので、並べ替える）。
+  // こうすると、同じ請求書が2回届いたときに、最初に届いたほうを「保存」、あとのほうを「重複」にできる
+  const items = [];
+  threads.slice().reverse().forEach(thread => thread.getMessages().forEach(msg => items.push({ msg, order: items.length, time: msg.getDate().getTime() })));
+  items.sort((x, y) => (x.time - y.time) || (x.order - y.order));
+  const messages = items.map(it => it.msg);
+
+  {
+    messages.forEach(msg => {
       let attachments;
       try {
         attachments = msg.getAttachments({ includeInlineImages: false });
@@ -182,8 +189,8 @@ function run_() {
         }
       });
     });
-    if (label) thread.addLabel(label);
-  });
+  }
+  if (label) threads.forEach(thread => thread.addLabel(label));
 
   if (newRows.length) {
     const start = ledger.getLastRow() + 1;
